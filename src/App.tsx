@@ -47,7 +47,7 @@ export function App() {
   const filteredList = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = recommendations.filter((r) => {
-      if (maxLengthM) { const len = r.specs?.length_mm; if (typeof len === "number" && len > Number(maxLengthM) * 1000) return false; }
+      if (maxLengthM) { const len = r.vehicle?.specs?.length_mm; if (typeof len === "number" && len > Number(maxLengthM) * 1000) return false; }
       const v = r.vehicle;
       if (statusFilter !== 'all' && v.availability_status !== statusFilter) return false;
       if (prefs.brandFilter !== 'ALL' && v.brand !== prefs.brandFilter) return false;
