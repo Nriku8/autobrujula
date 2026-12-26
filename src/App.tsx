@@ -277,7 +277,7 @@ export function App() {
                   PVP mÃ¡ximo: {prefs.maxBudget.toLocaleString('es-ES')} €
                 </label>
                 <input
-                  type="range" min={15000} max={110000} step={1000} value={prefs.maxBudget}
+                  type="range" min={2.5} max={6.0} step={1000} value={prefs.maxBudget}
                   onChange={(e) => setPrefs({ ...prefs, maxBudget: Number(e.target.value) })}
                   className="w-full accent-indigo-600 mt-1"
                 />
