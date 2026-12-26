@@ -69,7 +69,6 @@ export function App() {
       if (sortBy === 'price_asc') return (a.vehicle.price_range_eur.min ?? 9e9) - (b.vehicle.price_range_eur.min ?? 9e9);
       if (sortBy === 'hp_desc') return b.vehicle.power_hp_range[0] - a.vehicle.power_hp_range[0];
       if (sortBy === 'trunk_desc') return b.vehicle.trunk_liters - a.vehicle.trunk_liters;
-      if (sortBy === 'tco_asc') return a.estimatedTco3Yr - b.estimatedTco3Yr;
       return b.matchScore - a.matchScore;
     });
   }, [recommendations, statusFilter, prefs, searchQuery, sortBy]);
@@ -89,8 +88,6 @@ export function App() {
     );
   };
 
-  const selectedTco3 = selected ? calculateTCO(selected, 3, prefs.annualKm, prefs.hasHomeCharging) : null;
-  const selectedTco5 = selected ? calculateTCO(selected, 5, prefs.annualKm, prefs.hasHomeCharging) : null;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
@@ -176,7 +173,6 @@ export function App() {
                     })}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-medium text-slate-600">TCO 3 años est.</td>
                     {compareIds.map((id) => {
                       const v = vehicles.find((x) => x.id === id)!;
                       const tco = calculateTCO(v, 3, prefs.annualKm, prefs.hasHomeCharging);
@@ -335,7 +331,6 @@ export function App() {
                     <option value="price_asc">PVP menor</option>
                     <option value="hp_desc">MÃ¡s CV</option>
                     <option value="trunk_desc">MÃ¡s maletero</option>
-                    <option value="tco_asc">Menor TCO 3a</option>
                   </select>
                 </div>
               </div>
@@ -422,15 +417,13 @@ export function App() {
                 ['Maletero total', `${selected.trunk_liters} L`],
                 ['Maletero trasero', `${selected.specs?.trunk_rear_l ?? selected.trunk_liters} L`],
                 ['Maletero delantero', `${selected.specs?.trunk_front_l ?? 0} L`],
-                ['Dimensiones (L×A×H)', `${selected.specs?.length_mm ?? '—'}Ã—${selected.specs?.width_mm ?? '—'}Ã—${selected.specs?.height_mm ?? '—'} mm`],
+                ['Dimensiones (L×A×H)', `${selected.specs?.length_mm ?? '—'}×${selected.specs?.width_mm ?? '—'}×${selected.specs?.height_mm ?? '—'} mm`],
                 ['Consumo WLTP', `${selected.tco_inputs.consumption_per_100km} ${selected.tco_inputs.energy_unit}/100km`],
                 ['Autonomía WLTP', selected.wRange_km ? `${selected.wRange_km} km` : '—'],
                 ['Autopista est.', selected.estimated_highway_range_km ? `${selected.estimated_highway_range_km} km` : '—'],
                 ['Batería', selected.specs?.battery_kwh ? `${selected.specs.battery_kwh} kWh (${selected.specs.battery_type || '—'})` : '—'],
                 ['Carga 10–80%', selected.specs?.charge_10_80_min ? `${selected.specs.charge_10_80_min} min` : '—'],
                 ['Garantía', `${selected.specs?.warranty_years ?? '—'} años`],
-                ['TCO 3 años est.', selectedTco3 ? `${selectedTco3.total.toLocaleString('es-ES')} €` : '—'],
-                ['TCO 5 años est.', selectedTco5 ? `${selectedTco5.total.toLocaleString('es-ES')} €` : '—'],
               ].map(([label, val]) => (
                 <div key={String(label)} className="bg-slate-50 border border-slate-100 rounded-xl p-3">
                   <div className="text-[11px] uppercase font-semibold text-slate-500">{label}</div>

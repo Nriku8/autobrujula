@@ -56,7 +56,6 @@ export const RecommendationCard: React.FC<Props> = ({
             {vehicle.price_range_eur.min
               ? `PVP ${vehicle.price_range_eur.min.toLocaleString('es-ES')} €`
               : 'Precio por confirmar'}
-            {' · '}TCO 3a: <strong>{estimatedTco3Yr.toLocaleString('es-ES')} €</strong>
           </p>
         </div>
 
