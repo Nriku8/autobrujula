@@ -28,6 +28,7 @@ const ALL_POWERTRAINS: PowertrainType[] = ['EV', 'PHEV', 'HEV', 'Gasolina', 'Di√
 
 export function App() {
   const [tab, setTab] = useState<'wizard' | 'catalog' | 'compare'>('wizard');
+  const [maxLengthM, setMaxLengthM] = useState<string>('');
   const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFS);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'match' | 'price_asc' | 'hp_desc' | 'trunk_desc' | 'tco_asc'>('match');
