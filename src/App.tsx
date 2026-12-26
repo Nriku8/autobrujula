@@ -224,7 +224,6 @@ export function App() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-slate-500 uppercase">Carrocería</label>
-              <label className="flex flex-col gap-1 text-sm">
                 <span className="font-medium text-slate-700">Longitud máxima</span>
                   <select
                     value={prefs.bodyTypeFilter}
