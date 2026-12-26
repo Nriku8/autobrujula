@@ -47,6 +47,7 @@ export function App() {
   const filteredList = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = recommendations.filter((r) => {
+      if (maxLengthM) { const len = r.specs?.length_mm; if (typeof len === "number" && len > Number(maxLengthM) * 1000) return false; }
       const v = r.vehicle;
       if (statusFilter !== 'all' && v.availability_status !== statusFilter) return false;
       if (prefs.brandFilter !== 'ALL' && v.brand !== prefs.brandFilter) return false;
@@ -221,6 +222,20 @@ export function App() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-slate-500 uppercase">Carrocería</label>
+              <label className="flex flex-col gap-1 text-sm">
+                <span className="font-medium text-slate-700">Longitud máxima</span>
+                <select
+                  value={maxLengthM}
+                  onChange={(e) => setMaxLengthM(e.target.value)}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                >
+                  <option value="">Cualquier tamaño</option>
+                  <option value="4.0">Hasta 4,00 m (urbano)</option>
+                  <option value="4.3">Hasta 4,30 m (compacto)</option>
+                  <option value="4.5">Hasta 4,50 m</option>
+                  <option value="4.7">Hasta 4,70 m (familiar / SUV)</option>
+                </select>
+              </label>
                   <select
                     value={prefs.bodyTypeFilter}
                     onChange={(e) => setPrefs({ ...prefs, bodyTypeFilter: e.target.value as BodyType | 'ANY' })}
@@ -337,7 +352,6 @@ export function App() {
               </div>
 
               <div className="flex items-center justify-between text-sm pt-1 border-t border-slate-100">
-                <span>Carga domÃ©stica para TCO</span>
                 <input
                   type="checkbox"
                   checked={prefs.hasHomeCharging}
