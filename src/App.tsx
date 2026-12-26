@@ -418,7 +418,7 @@ export function App() {
                 ['Maletero total', `${selected.trunk_liters} L`],
                 ['Maletero trasero', `${selected.specs?.trunk_rear_l ?? selected.trunk_liters} L`],
                 ['Maletero delantero', `${selected.specs?.trunk_front_l ?? 0} L`],
-                ['Dimensiones (L×A×H, m)', [selected.specs?.length_mm, selected.specs?.width_mm, selected.specs?.height_mm].every((v) => typeof v === 'number' && v > 0) ? [selected.specs.length_mm, selected.specs.width_mm, selected.specs.height_mm].map((v) => (v / 1000).toFixed(2).replace('.', ',')).join(' × ') + ' m' : '—'],
+                ['Dimensiones (L\u00d7A\u00d7H, m)', (() => { const sp = selected.specs; const vals = [sp?.length_mm, sp?.width_mm, sp?.height_mm]; if (!sp || !vals.every((v): v is number => typeof v === "number" && v > 0)) return "\u2014"; return vals.map((v) => (v / 1000).toFixed(2).replace(".", ",")).join(" \u00d7 ") + " m"; })()],
                 ['Consumo WLTP', `${selected.tco_inputs.consumption_per_100km} ${selected.tco_inputs.energy_unit}/100km`],
                 ['Autonomía WLTP', selected.wRange_km ? `${selected.wRange_km} km` : '—'],
                 ['Autopista est.', selected.estimated_highway_range_km ? `${selected.estimated_highway_range_km} km` : '—'],
