@@ -99,15 +99,15 @@ export function App() {
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 font-extrabold text-xl tracking-tight">
             <Car className="w-6 h-6 text-indigo-600" />
-            <span>Auto<span className="text-indigo-600">BrÃºjula</span></span>
+            <span>Auto<span className="text-indigo-600">Brújula</span></span>
             <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600 ml-1">
-              {vehicles.length} versiones Â· ES 2026
+              {vehicles.length} versiones · ES 2026
             </span>
           </div>
           <nav className="flex items-center gap-1 sm:gap-2">
             {[
               { id: 'wizard', label: 'Recomendador', icon: SlidersHorizontal },
-              { id: 'catalog', label: 'CatÃ¡logo', icon: Car },
+              { id: 'catalog', label: 'Catálogo', icon: Car },
               { id: 'compare', label: `Comparar (${compareIds.length}/4)`, icon: ArrowRightLeft },
             ].map(({ id, label, icon: Icon }) => (
               <button
@@ -162,7 +162,7 @@ export function App() {
                     <td className="py-3 pr-4 font-medium text-slate-600">Maletero total / Plazas</td>
                     {compareIds.map((id) => {
                       const v = vehicles.find((x) => x.id === id)!;
-                      return <td key={id} className="py-3 px-4">{v.trunk_liters} L Â· {v.seats} plazas</td>;
+                      return <td key={id} className="py-3 px-4">{v.trunk_liters} L · {v.seats} plazas</td>;
                     })}
                   </tr>
                   <tr>
@@ -171,7 +171,7 @@ export function App() {
                       const v = vehicles.find((x) => x.id === id)!;
                       return (
                         <td key={id} className="py-3 px-4">
-                          {v.wRange_km ? `${v.wRange_km} km` : '—'} Â· {v.specs?.battery_kwh ? `${v.specs.battery_kwh} kWh` : '—'}
+                          {v.wRange_km ? `${v.wRange_km} km` : '—'} · {v.specs?.battery_kwh ? `${v.specs.battery_kwh} kWh` : '—'}
                         </td>
                       );
                     })}
@@ -417,7 +417,7 @@ export function App() {
             <div className="flex justify-between items-start gap-4">
               <div>
                 <p className="text-xs font-bold uppercase text-indigo-600">
-                  {selected.brand} Â· Etiqueta {selected.environmental_badge}
+                  {selected.brand} · Etiqueta {selected.environmental_badge}
                 </p>
                 <h2 className="text-2xl font-extrabold">{selected.model}</h2>
                 <p className="text-sm text-slate-600">
