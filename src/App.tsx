@@ -193,7 +193,7 @@ export function App() {
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold">Filtros y prioridades</h2>
                 <button
-                  onClick={() => { setPrefs(DEFAULT_PREFS); setSearchQuery(''); setStatusFilter('all'); }}
+                  onClick={() => { setPrefs(DEFAULT_PREFS); setSearchQuery(''); setStatusFilter('all'); setMinLengthM(2.5); setMaxLengthM(6.0); }}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-900"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Reset
@@ -224,7 +224,6 @@ export function App() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-slate-500 uppercase">Carrocería</label>
-                <span className="font-medium text-slate-700">Longitud máxima</span>
                   <select
                     value={prefs.bodyTypeFilter}
                     onChange={(e) => setPrefs({ ...prefs, bodyTypeFilter: e.target.value as BodyType | 'ANY' })}
@@ -261,12 +260,39 @@ export function App() {
                 </div>
               </div>
 
+              <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  <span>Longitud (m)</span>
+                  <span className="tabular-nums text-slate-900">
+                    {minLengthM.toFixed(2).replace('.', ',')} m – {maxLengthM.toFixed(2).replace('.', ',')} m
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="flex flex-col gap-1 text-[11px] text-slate-600">
+                    <span>Mínima</span>
+                    <input
+                      type="range" min={2.5} max={6.0} step={0.05} value={minLengthM}
+                      onChange={(e) => setMinLengthM(Math.min(Number(e.target.value), maxLengthM))}
+                      className="w-full accent-indigo-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1 text-[11px] text-slate-600">
+                    <span>Máxima</span>
+                    <input
+                      type="range" min={2.5} max={6.0} step={0.05} value={maxLengthM}
+                      onChange={(e) => setMaxLengthM(Math.max(Number(e.target.value), minLengthM))}
+                      className="w-full accent-indigo-600"
+                    />
+                  </label>
+                </div>
+              </div>
+
               <div>
                 <label className="text-xs font-semibold text-slate-500 uppercase">
                   PVP MÁXIMO: {prefs.maxBudget.toLocaleString('es-ES')} €
                 </label>
                 <input
-                  type="range" min={2.5} max={6.0} step={1000} value={prefs.maxBudget}
+                  type="range" min={15000} max={110000} step={1000} value={prefs.maxBudget}
                   onChange={(e) => setPrefs({ ...prefs, maxBudget: Number(e.target.value) })}
                   className="w-full accent-indigo-600 mt-1"
                 />
@@ -334,18 +360,10 @@ export function App() {
                   >
                     <option value="match">Match</option>
                     <option value="price_asc">PVP menor</option>
-                    <option value="hp_desc">MÃ¡s CV</option>
-                    <option value="trunk_desc">MÃ¡s maletero</option>
+                    <option value="hp_desc">Más CV</option>
+                    <option value="trunk_desc">Más maletero</option>
                   </select>
                 </div>
-              </div>
-
-              <div className="flex items-center justify-between text-sm pt-1 border-t border-slate-100">
-                <input
-                  type="checkbox"
-                  checked={prefs.hasHomeCharging}
-                  onChange={(e) => setPrefs({ ...prefs, hasHomeCharging: e.target.checked })}
-                />
               </div>
             </aside>
 
