@@ -1,7 +1,7 @@
 export type AvailabilityStatus = 'on_sale' | 'imminent' | 'expected_2027';
 export type ConfidenceLevel = 'confirmed' | 'estimated' | 'rumor';
 export type EnvironmentalBadge = '0' | 'ECO' | 'C' | 'B';
-export type PowertrainType = 'ICE' | 'MHEV' | 'HEV' | 'PHEV' | 'EV' | 'GLP';
+export type PowertrainType = 'Gasolina' | 'Diésel' | 'ICE' | 'MHEV' | 'HEV' | 'PHEV' | 'EV' | 'GLP';
 export type Segment = 'A' | 'B' | 'C' | 'D' | 'B-SUV' | 'C-SUV' | 'D-SUV' | 'MPV';
 export type BodyType = 'Utilitario' | 'Compacto' | 'Berlina' | 'Familiar' | 'SUV' | 'Monovolumen';
 

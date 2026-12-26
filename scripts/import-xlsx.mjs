@@ -21,13 +21,33 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+const getField = (row, ...candidates) => {
+  const keys = Object.keys(row);
+  for (const c of candidates) {
+    if (c in row && row[c] !== null && row[c] !== '') return row[c];
+    const target = c.toLowerCase().trim();
+    const match = keys.find((k) => k.toLowerCase().trim() === target);
+    if (match && row[match] !== null && row[match] !== '') return row[match];
+  }
+  return null;
+};
+
+const numOrNull = (val) => {
+  if (val === null || val === undefined || val === '') return null;
+  if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+  const cleaned = String(val).replace(',', '.').replace(/[^\d.-]/g, '');
+  if (!cleaned) return null;
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? n : null;
+};
+
 function mapMotor(raw) {
   const t = String(raw || '').toLowerCase();
   if (t.includes('eléctrico') || t.includes('electrico')) return { powertrains: ['EV'], badge: '0', unit: 'kWh' };
   if (t.includes('enchufable') || t.includes('phev')) return { powertrains: ['PHEV'], badge: '0', unit: 'L' };
   if (t.includes('híbrido') || t.includes('hibrido') || t.includes('hev')) return { powertrains: ['HEV'], badge: 'ECO', unit: 'L' };
-  if (t.includes('diésel') || t.includes('diesel')) return { powertrains: ['ICE'], badge: 'C', unit: 'L' };
-  return { powertrains: ['ICE'], badge: 'C', unit: 'L' };
+  if (t.includes('diésel') || t.includes('diesel')) return { powertrains: ['Diésel'], badge: 'C', unit: 'L' };
+  return { powertrains: ['Gasolina'], badge: 'C', unit: 'L' };
 }
 
 function mapSegment(lengthMm, heightMm) {
@@ -40,37 +60,37 @@ function mapSegment(lengthMm, heightMm) {
   return { segment: suv ? 'D-SUV' : 'Familiar', body_type: suv ? 'SUV' : 'Familiar' };
 }
 
-const numOrNull = (val) => {
-  if (val === null || val === undefined || val === '') return null;
-  const n = Number(val);
-  return Number.isFinite(n) ? n : null;
-};
-
 const seen = new Map();
 const vehicles = rows.map((r) => {
-  const brand = String(r['Marca'] || '').trim();
-  const modelBase = String(r['Modelo'] || '').trim();
-  const version = String(r['Versión'] || '').trim();
+  const brand = String(getField(r, 'Marca') || '').trim();
+  const modelBase = String(getField(r, 'Modelo') || '').trim();
+  const version = String(getField(r, 'Versión', 'Version') || '').trim();
+  const motorLabel = String(getField(r, 'Tipo de Motorización', 'Motorización') || '').trim();
+
   const baseId = slugify(`${brand}-${modelBase}-${version}`) || 'vehiculo';
   const count = (seen.get(baseId) || 0) + 1;
   seen.set(baseId, count);
   const id = count > 1 ? `${baseId}-${count}` : baseId;
 
-  const { powertrains, badge, unit } = mapMotor(r['Tipo de Motorización']);
-  const { segment, body_type } = mapSegment(r['Longitud (mm)'], r['Altura (mm)']);
+  const { powertrains, badge, unit } = mapMotor(motorLabel);
+  const lengthMm = numOrNull(getField(r, 'Longitud (mm)'));
+  const widthMm = numOrNull(getField(r, 'Ancho (mm)'));
+  const heightMm = numOrNull(getField(r, 'Altura (mm)'));
+  const { segment, body_type } = mapSegment(lengthMm, heightMm);
 
-  const rawPrice = numOrNull(r['Precio Orientativo PVP (€)']);
+  const rawPrice = numOrNull(getField(r, 'Precio Orientativo PVP (€)', 'Precio (€)'));
   const price = rawPrice && rawPrice > 0 ? Math.round(rawPrice) : null;
 
-  const hp = Number(r['Potencia (CV)']) || 130;
-  const trunkRear = Number(r['Maletero Trasero (L)']) || 0;
-  const trunkFront = Number(r['Maletero Delantero (L)']) || 0;
-  const wRange = numOrNull(r['Autonomía WLTP (km)']);
-  const cons = Number(r['Consumo WLTP (L/100km o kWh/100km)']) || (unit === 'kWh' ? 16 : 5.8);
-  const warranty = Number(r['Años Garantía Vehículo']) || 3;
-  const batteryKwh = numOrNull(r['Capacidad Batería (kWh)']);
-  const chargeMin = numOrNull(r['Tiempo Carga 10-80% (min)']);
-  const batteryType = r['Tipo Batería'] ? String(r['Tipo Batería']).trim() : null;
+  const hp = numOrNull(getField(r, 'Potencia (CV)')) ?? 130;
+  const trunkRear = numOrNull(getField(r, 'Maletero Trasero (L)')) ?? 0;
+  const trunkFront = numOrNull(getField(r, 'Maletero Delantero (L)')) ?? 0;
+  const wRange = numOrNull(getField(r, 'Autonomía WLTP (km)', 'Autonomia WLTP (km)'));
+  const cons = numOrNull(getField(r, 'Consumo WLTP (L/100km o kWh/100km)')) ?? (unit === 'kWh' ? 16 : 5.8);
+  const warranty = numOrNull(getField(r, 'Años Garantía Vehículo', 'Anos Garantia Vehiculo')) ?? 3;
+  const batteryKwh = numOrNull(getField(r, 'Capacidad Batería (kWh)', 'Capacidad Bateria (kWh)'));
+  const chargeMin = numOrNull(getField(r, 'Tiempo Carga 10-80% (min)'));
+  const batteryTypeRaw = getField(r, 'Tipo Batería', 'Tipo Bateria');
+  const batteryType = batteryTypeRaw ? String(batteryTypeRaw).trim() : null;
   const isEv = powertrains.includes('EV');
 
   const localImg = `images/cars/${id}.jpg`;
@@ -90,7 +110,7 @@ const vehicles = rows.map((r) => {
     environmental_badge: badge,
     powertrains,
     price_range_eur: { min: price, max: price },
-    seats: Number(r['Nº Plazas']) || 5,
+    seats: numOrNull(getField(r, 'Nº Plazas', 'Plazas')) ?? 5,
     trunk_liters: trunkRear + trunkFront,
     power_hp_range: [hp, hp],
     wRange_km: wRange,
@@ -105,10 +125,10 @@ const vehicles = rows.map((r) => {
       depreciation_5yr_pct: isEv ? 54 : 47,
     },
     specs: {
-      powertrain_label: String(r['Tipo de Motorización'] || '').trim(),
-      length_mm: numOrNull(r['Longitud (mm)']),
-      width_mm: numOrNull(r['Ancho (mm)']),
-      height_mm: numOrNull(r['Altura (mm)']),
+      powertrain_label: motorLabel,
+      length_mm: lengthMm,
+      width_mm: widthMm,
+      height_mm: heightMm,
       trunk_front_l: trunkFront,
       trunk_rear_l: trunkRear,
       battery_kwh: batteryKwh,
@@ -124,8 +144,8 @@ const vehicles = rows.map((r) => {
       resale_value: isEv ? 7 : 8,
     },
     pros: [
-      `${r['Tipo de Motorización']} · ${hp} CV`,
-      `Maletero ${trunkRear + trunkFront} L${trunkFront ? ` (${trunkFront} L delantero)` : ''}`,
+      `${motorLabel} · ${hp} CV`,
+      `Maletero ${trunkRear + trunkFront} L${trunkFront > 0 ? ` (${trunkFront} L delantero)` : ''}`,
       `${warranty} años de garantía`,
     ],
     cons: [
@@ -139,4 +159,5 @@ const vehicles = rows.map((r) => {
 });
 
 fs.writeFileSync(outPath, JSON.stringify(vehicles, null, 2), 'utf-8');
-console.log(`✅ Importados ${vehicles.length} vehículos con ficha técnica completa.`);
+const withFrunk = vehicles.filter((v) => (v.specs?.trunk_front_l ?? 0) > 0).length;
+console.log(`✅ Importados ${vehicles.length} vehículos (${withFrunk} con maletero delantero > 0 L).`);

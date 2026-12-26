@@ -24,7 +24,7 @@ const DEFAULT_PREFS: UserPreferences = {
   weights: { tco: 8, reliability: 9, range: 7, dynamism: 5, comfort: 7, tech: 6, resale: 8 },
 };
 
-const ALL_POWERTRAINS: PowertrainType[] = ['EV', 'PHEV', 'HEV', 'ICE'];
+const ALL_POWERTRAINS: PowertrainType[] = ['EV', 'PHEV', 'HEV', 'Gasolina', 'Diésel'];
 
 export function App() {
   const [tab, setTab] = useState<'wizard' | 'catalog' | 'compare'>('wizard');
@@ -98,15 +98,15 @@ export function App() {
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 font-extrabold text-xl tracking-tight">
             <Car className="w-6 h-6 text-indigo-600" />
-            <span>Auto<span className="text-indigo-600">Brújula</span></span>
+            <span>Auto<span className="text-indigo-600">BrÃºjula</span></span>
             <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600 ml-1">
-              {vehicles.length} versiones · ES 2026
+              {vehicles.length} versiones Â· ES 2026
             </span>
           </div>
           <nav className="flex items-center gap-1 sm:gap-2">
             {[
               { id: 'wizard', label: 'Recomendador', icon: SlidersHorizontal },
-              { id: 'catalog', label: 'Catálogo', icon: Car },
+              { id: 'catalog', label: 'CatÃ¡logo', icon: Car },
               { id: 'compare', label: `Comparar (${compareIds.length}/4)`, icon: ArrowRightLeft },
             ].map(({ id, label, icon: Icon }) => (
               <button
@@ -129,7 +129,7 @@ export function App() {
           <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto p-6">
             {compareIds.length === 0 ? (
               <p className="text-slate-500 text-center py-12">
-                Selecciona hasta 4 vehículos para compararlos lado a lado.
+                Selecciona hasta 4 vehÃ­culos para compararlos lado a lado.
               </p>
             ) : (
               <table className="w-full text-left text-sm min-w-[640px]">
@@ -147,7 +147,7 @@ export function App() {
                     <td className="py-3 pr-4 font-medium text-slate-600">PVP orientativo</td>
                     {compareIds.map((id) => {
                       const v = vehicles.find((x) => x.id === id)!;
-                      return <td key={id} className="py-3 px-4">{v.price_range_eur.min?.toLocaleString('es-ES') ?? '—'} €</td>;
+                      return <td key={id} className="py-3 px-4">{v.price_range_eur.min?.toLocaleString('es-ES') ?? 'â€”'} â‚¬</td>;
                     })}
                   </tr>
                   <tr>
@@ -161,26 +161,26 @@ export function App() {
                     <td className="py-3 pr-4 font-medium text-slate-600">Maletero total / Plazas</td>
                     {compareIds.map((id) => {
                       const v = vehicles.find((x) => x.id === id)!;
-                      return <td key={id} className="py-3 px-4">{v.trunk_liters} L · {v.seats} plazas</td>;
+                      return <td key={id} className="py-3 px-4">{v.trunk_liters} L Â· {v.seats} plazas</td>;
                     })}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-medium text-slate-600">WLTP / Batería</td>
+                    <td className="py-3 pr-4 font-medium text-slate-600">WLTP / BaterÃ­a</td>
                     {compareIds.map((id) => {
                       const v = vehicles.find((x) => x.id === id)!;
                       return (
                         <td key={id} className="py-3 px-4">
-                          {v.wRange_km ? `${v.wRange_km} km` : '—'} · {v.specs?.battery_kwh ? `${v.specs.battery_kwh} kWh` : '—'}
+                          {v.wRange_km ? `${v.wRange_km} km` : 'â€”'} Â· {v.specs?.battery_kwh ? `${v.specs.battery_kwh} kWh` : 'â€”'}
                         </td>
                       );
                     })}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-medium text-slate-600">TCO 3 años est.</td>
+                    <td className="py-3 pr-4 font-medium text-slate-600">TCO 3 aÃ±os est.</td>
                     {compareIds.map((id) => {
                       const v = vehicles.find((x) => x.id === id)!;
                       const tco = calculateTCO(v, 3, prefs.annualKm, prefs.hasHomeCharging);
-                      return <td key={id} className="py-3 px-4 font-bold text-indigo-600">{tco.total.toLocaleString('es-ES')} €</td>;
+                      return <td key={id} className="py-3 px-4 font-bold text-indigo-600">{tco.total.toLocaleString('es-ES')} â‚¬</td>;
                     })}
                   </tr>
                 </tbody>
@@ -205,7 +205,7 @@ export function App() {
                 <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar marca, modelo o versión..."
+                  placeholder="Buscar marca, modelo o versiÃ³n..."
                   className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300"
                 />
               </div>
@@ -223,7 +223,7 @@ export function App() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Carrocería</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">CarrocerÃ­a</label>
                   <select
                     value={prefs.bodyTypeFilter}
                     onChange={(e) => setPrefs({ ...prefs, bodyTypeFilter: e.target.value as BodyType | 'ANY' })}
@@ -240,7 +240,7 @@ export function App() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-500 uppercase">Motorización</label>
+                <label className="text-xs font-semibold text-slate-500 uppercase">MotorizaciÃ³n</label>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {ALL_POWERTRAINS.map((pt) => {
                     const active = prefs.preferredPowertrains.includes(pt);
@@ -262,7 +262,7 @@ export function App() {
 
               <div>
                 <label className="text-xs font-semibold text-slate-500 uppercase">
-                  PVP máximo: {prefs.maxBudget.toLocaleString('es-ES')} €
+                  PVP mÃ¡ximo: {prefs.maxBudget.toLocaleString('es-ES')} â‚¬
                 </label>
                 <input
                   type="range" min={15000} max={110000} step={1000} value={prefs.maxBudget}
@@ -273,7 +273,7 @@ export function App() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Potencia mín. (CV)</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Potencia mÃ­n. (CV)</label>
                   <input
                     type="number" min={0} max={600} step={10} value={prefs.minHp}
                     onChange={(e) => setPrefs({ ...prefs, minHp: Number(e.target.value) || 0 })}
@@ -281,7 +281,7 @@ export function App() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Maletero mín. (L)</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Maletero mÃ­n. (L)</label>
                   <input
                     type="number" min={0} max={1000} step={25} value={prefs.minTrunk}
                     onChange={(e) => setPrefs({ ...prefs, minTrunk: Number(e.target.value) || 0 })}
@@ -289,7 +289,7 @@ export function App() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">WLTP mín. (km)</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">WLTP mÃ­n. (km)</label>
                   <input
                     type="number" min={0} max={800} step={25} value={prefs.minRangeKm}
                     onChange={(e) => setPrefs({ ...prefs, minRangeKm: Number(e.target.value) || 0 })}
@@ -297,7 +297,7 @@ export function App() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Plazas mín.</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Plazas mÃ­n.</label>
                   <select
                     value={prefs.minSeats}
                     onChange={(e) => setPrefs({ ...prefs, minSeats: Number(e.target.value) })}
@@ -312,7 +312,7 @@ export function App() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-500 uppercase">Etiqueta mín.</label>
+                  <label className="text-xs font-semibold text-slate-500 uppercase">Etiqueta mÃ­n.</label>
                   <select
                     value={prefs.requiredBadge}
                     onChange={(e) => setPrefs({ ...prefs, requiredBadge: e.target.value as any })}
@@ -333,15 +333,15 @@ export function App() {
                   >
                     <option value="match">Match</option>
                     <option value="price_asc">PVP menor</option>
-                    <option value="hp_desc">Más CV</option>
-                    <option value="trunk_desc">Más maletero</option>
+                    <option value="hp_desc">MÃ¡s CV</option>
+                    <option value="trunk_desc">MÃ¡s maletero</option>
                     <option value="tco_asc">Menor TCO 3a</option>
                   </select>
                 </div>
               </div>
 
               <div className="flex items-center justify-between text-sm pt-1 border-t border-slate-100">
-                <span>Carga doméstica para TCO</span>
+                <span>Carga domÃ©stica para TCO</span>
                 <input
                   type="checkbox"
                   checked={prefs.hasHomeCharging}
@@ -400,15 +400,15 @@ export function App() {
             <div className="flex justify-between items-start gap-4">
               <div>
                 <p className="text-xs font-bold uppercase text-indigo-600">
-                  {selected.brand} · Etiqueta {selected.environmental_badge}
+                  {selected.brand} Â· Etiqueta {selected.environmental_badge}
                 </p>
                 <h2 className="text-2xl font-extrabold">{selected.model}</h2>
                 <p className="text-sm text-slate-600">
-                  PVP orientativo: <strong>{selected.price_range_eur.min?.toLocaleString('es-ES') ?? '—'} €</strong>
+                  PVP orientativo: <strong>{selected.price_range_eur.min?.toLocaleString('es-ES') ?? 'â€”'} â‚¬</strong>
                 </p>
               </div>
               <button onClick={() => setSelected(null)} className="text-slate-400 hover:text-slate-800 font-bold text-lg">
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -416,21 +416,21 @@ export function App() {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
               {[
-                ['Motorización', selected.specs?.powertrain_label || selected.powertrains.join('/')],
+                ['MotorizaciÃ³n', selected.specs?.powertrain_label || selected.powertrains.join('/')],
                 ['Potencia', `${selected.power_hp_range[0]} CV`],
                 ['Plazas', `${selected.seats}`],
                 ['Maletero total', `${selected.trunk_liters} L`],
                 ['Maletero trasero', `${selected.specs?.trunk_rear_l ?? selected.trunk_liters} L`],
                 ['Maletero delantero', `${selected.specs?.trunk_front_l ?? 0} L`],
-                ['Dimensiones (L×A×H)', `${selected.specs?.length_mm ?? '—'}×${selected.specs?.width_mm ?? '—'}×${selected.specs?.height_mm ?? '—'} mm`],
+                ['Dimensiones (LÃ—AÃ—H)', `${selected.specs?.length_mm ?? 'â€”'}Ã—${selected.specs?.width_mm ?? 'â€”'}Ã—${selected.specs?.height_mm ?? 'â€”'} mm`],
                 ['Consumo WLTP', `${selected.tco_inputs.consumption_per_100km} ${selected.tco_inputs.energy_unit}/100km`],
-                ['Autonomía WLTP', selected.wRange_km ? `${selected.wRange_km} km` : '—'],
-                ['Autopista est.', selected.estimated_highway_range_km ? `${selected.estimated_highway_range_km} km` : '—'],
-                ['Batería', selected.specs?.battery_kwh ? `${selected.specs.battery_kwh} kWh (${selected.specs.battery_type || '—'})` : '—'],
-                ['Carga 10–80%', selected.specs?.charge_10_80_min ? `${selected.specs.charge_10_80_min} min` : '—'],
-                ['Garantía', `${selected.specs?.warranty_years ?? '—'} años`],
-                ['TCO 3 años est.', selectedTco3 ? `${selectedTco3.total.toLocaleString('es-ES')} €` : '—'],
-                ['TCO 5 años est.', selectedTco5 ? `${selectedTco5.total.toLocaleString('es-ES')} €` : '—'],
+                ['AutonomÃ­a WLTP', selected.wRange_km ? `${selected.wRange_km} km` : 'â€”'],
+                ['Autopista est.', selected.estimated_highway_range_km ? `${selected.estimated_highway_range_km} km` : 'â€”'],
+                ['BaterÃ­a', selected.specs?.battery_kwh ? `${selected.specs.battery_kwh} kWh (${selected.specs.battery_type || 'â€”'})` : 'â€”'],
+                ['Carga 10â€“80%', selected.specs?.charge_10_80_min ? `${selected.specs.charge_10_80_min} min` : 'â€”'],
+                ['GarantÃ­a', `${selected.specs?.warranty_years ?? 'â€”'} aÃ±os`],
+                ['TCO 3 aÃ±os est.', selectedTco3 ? `${selectedTco3.total.toLocaleString('es-ES')} â‚¬` : 'â€”'],
+                ['TCO 5 aÃ±os est.', selectedTco5 ? `${selectedTco5.total.toLocaleString('es-ES')} â‚¬` : 'â€”'],
               ].map(([label, val]) => (
                 <div key={String(label)} className="bg-slate-50 border border-slate-100 rounded-xl p-3">
                   <div className="text-[11px] uppercase font-semibold text-slate-500">{label}</div>
