@@ -263,7 +263,7 @@ export function App() {
 
               <div>
                 <label className="text-xs font-semibold text-slate-500 uppercase">
-                  PVP mÃ¡ximo: {prefs.maxBudget.toLocaleString('es-ES')} €
+                  PVP MÁXIMO: {prefs.maxBudget.toLocaleString('es-ES')} €
                 </label>
                 <input
                   type="range" min={2.5} max={6.0} step={1000} value={prefs.maxBudget}
