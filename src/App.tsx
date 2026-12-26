@@ -28,7 +28,8 @@ const ALL_POWERTRAINS: PowertrainType[] = ['EV', 'PHEV', 'HEV', 'Gasolina', 'Di�
 
 export function App() {
   const [tab, setTab] = useState<'wizard' | 'catalog' | 'compare'>('wizard');
-  const [maxLengthM, setMaxLengthM] = useState<string>('');
+  const [minLengthM, setMinLengthM] = useState<number>(2.5);
+  const [maxLengthM, setMaxLengthM] = useState<number>(6.0);
   const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFS);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'match' | 'price_asc' | 'hp_desc' | 'trunk_desc' | 'tco_asc'>('match');
@@ -47,7 +48,8 @@ export function App() {
   const filteredList = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = recommendations.filter((r) => {
-      if (maxLengthM) { const len = r.vehicle?.specs?.length_mm; if (typeof len === "number" && len > Number(maxLengthM) * 1000) return false; }
+      const len = r.vehicle?.specs?.length_mm;
+      if (typeof len === "number" && (len < minLengthM * 1000 || len > maxLengthM * 1000)) return false;
       const v = r.vehicle;
       if (statusFilter !== 'all' && v.availability_status !== statusFilter) return false;
       if (prefs.brandFilter !== 'ALL' && v.brand !== prefs.brandFilter) return false;
@@ -226,7 +228,7 @@ export function App() {
                 <span className="font-medium text-slate-700">Longitud máxima</span>
                 <select
                   value={maxLengthM}
-                  onChange={(e) => setMaxLengthM(e.target.value)}
+                  onChange={(e) => setMaxLengthM(Math.max(minLengthM, Number(e.target.value) || 6.0))}
                   className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                 >
                   <option value="">Cualquier tamaño</option>
