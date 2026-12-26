@@ -417,7 +417,7 @@ export function App() {
                 ['Maletero total', `${selected.trunk_liters} L`],
                 ['Maletero trasero', `${selected.specs?.trunk_rear_l ?? selected.trunk_liters} L`],
                 ['Maletero delantero', `${selected.specs?.trunk_front_l ?? 0} L`],
-                ['Dimensiones (L×A×H)', `${selected.specs?.length_mm ?? '—'}×${selected.specs?.width_mm ?? '—'}×${selected.specs?.height_mm ?? '—'} mm`],
+                ['Dimensiones (L×A×H, m)', [selected.specs?.length_mm, selected.specs?.width_mm, selected.specs?.height_mm].every((v) => typeof v === 'number' && v > 0) ? [selected.specs.length_mm, selected.specs.width_mm, selected.specs.height_mm].map((v) => (v / 1000).toFixed(2).replace('.', ',')).join(' × ') + ' m' : '—'],
                 ['Consumo WLTP', `${selected.tco_inputs.consumption_per_100km} ${selected.tco_inputs.energy_unit}/100km`],
                 ['Autonomía WLTP', selected.wRange_km ? `${selected.wRange_km} km` : '—'],
                 ['Autopista est.', selected.estimated_highway_range_km ? `${selected.estimated_highway_range_km} km` : '—'],
