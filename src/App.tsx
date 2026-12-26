@@ -75,7 +75,7 @@ export function App() {
       if (sortBy === 'trunk_desc') return b.vehicle.trunk_liters - a.vehicle.trunk_liters;
       return b.matchScore - a.matchScore;
     });
-  }, [recommendations, statusFilter, prefs, searchQuery, sortBy]);
+  }, [recommendations, statusFilter, prefs, searchQuery, sortBy, minLengthM, maxLengthM]);
 
   const togglePowertrain = (pt: PowertrainType) => {
     setPrefs((prev) => ({
@@ -425,7 +425,7 @@ export function App() {
                 </p>
               </div>
               <button onClick={() => setSelected(null)} className="text-slate-400 hover:text-slate-800 font-bold text-lg">
-                âœ•
+                ✕
               </button>
             </div>
 
