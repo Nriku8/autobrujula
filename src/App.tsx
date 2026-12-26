@@ -226,18 +226,6 @@ export function App() {
                   <label className="text-xs font-semibold text-slate-500 uppercase">Carrocería</label>
               <label className="flex flex-col gap-1 text-sm">
                 <span className="font-medium text-slate-700">Longitud máxima</span>
-                <select
-                  value={maxLengthM}
-                  onChange={(e) => setMaxLengthM(Math.max(minLengthM, Number(e.target.value) || 6.0))}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                >
-                  <option value="">Cualquier tamaño</option>
-                  <option value="4.0">Hasta 4,00 m (urbano)</option>
-                  <option value="4.3">Hasta 4,30 m (compacto)</option>
-                  <option value="4.5">Hasta 4,50 m</option>
-                  <option value="4.7">Hasta 4,70 m (familiar / SUV)</option>
-                </select>
-              </label>
                   <select
                     value={prefs.bodyTypeFilter}
                     onChange={(e) => setPrefs({ ...prefs, bodyTypeFilter: e.target.value as BodyType | 'ANY' })}
