@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { RecommendationResult } from '../types/vehicle';
 import { ArrowRightLeft, Bell, CheckCircle2, AlertTriangle, Clock } from 'lucide-react';
 

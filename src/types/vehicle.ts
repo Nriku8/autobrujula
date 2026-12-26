@@ -1,4 +1,4 @@
-﻿export type AvailabilityStatus = 'on_sale' | 'imminent' | 'expected_2027';
+export type AvailabilityStatus = 'on_sale' | 'imminent' | 'expected_2027';
 export type ConfidenceLevel = 'confirmed' | 'estimated' | 'rumor';
 export type EnvironmentalBadge = '0' | 'ECO' | 'C' | 'B';
 export type PowertrainType = 'ICE' | 'MHEV' | 'HEV' | 'PHEV' | 'EV' | 'GLP';

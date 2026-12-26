@@ -1,4 +1,4 @@
-﻿import { RecommendationResult, UserPreferences, Vehicle } from '../types/vehicle';
+import { RecommendationResult, UserPreferences, Vehicle } from '../types/vehicle';
 import { calculateTCO } from './tco';
 
 export function recommendVehicles(

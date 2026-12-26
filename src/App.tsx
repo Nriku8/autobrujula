@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import vehiclesData from './data/vehicles.json';
 import { UserPreferences, Vehicle } from './types/vehicle';
 import { recommendVehicles } from './lib/engine';
