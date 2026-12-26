@@ -15,6 +15,19 @@ export interface TcoInputs {
   depreciation_5yr_pct: number;
 }
 
+export interface TechnicalSpecs {
+  powertrain_label?: string;
+  length_mm?: number | null;
+  width_mm?: number | null;
+  height_mm?: number | null;
+  trunk_front_l?: number;
+  trunk_rear_l?: number;
+  battery_kwh?: number | null;
+  charge_10_80_min?: number | null;
+  battery_type?: string | null;
+  warranty_years?: number | null;
+}
+
 export interface Vehicle {
   id: string;
   brand: string;
@@ -38,6 +51,7 @@ export interface Vehicle {
   wRange_km: number | null;
   estimated_highway_range_km: number | null;
   tco_inputs: TcoInputs;
+  specs?: TechnicalSpecs;
   scores: {
     reliability: number;
     dynamism: number;
@@ -60,6 +74,10 @@ export interface UserPreferences {
   highwayPct: number;
   minSeats: number;
   minTrunk: number;
+  minHp: number;
+  minRangeKm: number;
+  brandFilter: string;
+  bodyTypeFilter: BodyType | 'ANY';
   requiredBadge: EnvironmentalBadge | 'ANY';
   preferredPowertrains: PowertrainType[];
   hasHomeCharging: boolean;

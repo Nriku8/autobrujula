@@ -1,6 +1,7 @@
 import React from 'react';
 import { RecommendationResult } from '../types/vehicle';
 import { ArrowRightLeft, Bell, CheckCircle2, AlertTriangle, Clock } from 'lucide-react';
+import { VehicleVisual } from './VehicleVisual';
 
 interface Props {
   result: RecommendationResult;
@@ -30,12 +31,7 @@ export const RecommendationCard: React.FC<Props> = ({
   return (
     <article className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
       <div className="relative h-44 bg-slate-100">
-        <img
-          src={vehicle.image_url}
-          alt={`${vehicle.brand} ${vehicle.model}`}
-          className="w-full h-full object-cover"
-          loading="lazy"
-        />
+        <VehicleVisual vehicle={vehicle} className="h-44" />
         <div className="absolute top-3 left-3 flex gap-2">
           <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${statusBadge.cls}`}>
             {statusBadge.label}
@@ -53,14 +49,14 @@ export const RecommendationCard: React.FC<Props> = ({
       <div className="p-5 flex-1 flex flex-col gap-3">
         <div>
           <p className="text-xs font-semibold text-indigo-600 uppercase tracking-wide">
-            {vehicle.brand} · {vehicle.segment}
+            {vehicle.brand} · {vehicle.body_type} · {vehicle.power_hp_range[0]} CV
           </p>
           <h3 className="text-lg font-bold text-slate-900">{vehicle.model}</h3>
           <p className="text-sm text-slate-600">
             {vehicle.price_range_eur.min
-              ? `Desde ${vehicle.price_range_eur.min.toLocaleString('es-ES')} €`
+              ? `PVP ${vehicle.price_range_eur.min.toLocaleString('es-ES')} €`
               : 'Precio por confirmar'}
-            {' · '}TCO 3 años est.: <strong>{estimatedTco3Yr.toLocaleString('es-ES')} €</strong>
+            {' · '}TCO 3a: <strong>{estimatedTco3Yr.toLocaleString('es-ES')} €</strong>
           </p>
         </div>
 
@@ -83,12 +79,8 @@ export const RecommendationCard: React.FC<Props> = ({
           <div className="mt-1 p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-900 flex gap-2 items-start">
             <Clock className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
             <div>
-              <strong>¿Comprar hoy o esperar a 2027?</strong> En{' '}
-              {successor2027.expected_release_window} está previsto el{' '}
-              <span className="font-semibold">
-                {successor2027.brand} {successor2027.model}
-              </span>{' '}
-              ({successor2027.powertrains.join('/')}). Sujeto a cambios.
+              <strong>¿Comprar hoy o esperar a 2027?</strong> Previsto{' '}
+              {successor2027.expected_release_window}.
             </div>
           </div>
         )}
@@ -98,7 +90,7 @@ export const RecommendationCard: React.FC<Props> = ({
             onClick={onSelect}
             className="text-sm font-semibold text-slate-900 hover:text-indigo-600 transition-colors"
           >
-            Ver ficha completa
+            Ficha técnica completa
           </button>
 
           <div className="flex items-center gap-2">
